@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barra Libre · Entrena calistenia desde tu nivel</title>
+<meta name="description" content="App gratuita para Android: dice qué ejercicios hacer hoy según tu nivel, los explica con figuras animadas y te avisa cuándo subir. Sin cuenta y sin internet.">
+<meta name="theme-color" content="#ECEBE4">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icono-180.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Barra Libre">
+<meta property="og:description" content="Calistenia desde tu nivel: qué hacer hoy, cómo se hace y cuándo subir. Gratis y sin internet.">
+<meta property="og:url" content="https://jansendev.github.io/barra-libre-web/">
+<meta property="og:image" content="https://jansendev.github.io/barra-libre-web/compartir.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="titulos900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="hero" id="inicio">
+  <nav class="ancho" aria-label="Secciones">
+    <a class="marca" href="#inicio"><img src="icono.svg" alt="" width="36" height="36">Barra Libre</a>
+    <a href="#ejercicios">Ejercicios</a>
+    <a href="#semana">Tu semana</a>
+    <a href="#instalar">Instalar</a>
+  </nav>
+  <div class="barra" aria-hidden="true"></div>
+  <div class="ancho portada">
+    <div class="pregunta">
+      <h1>¿Cuántas dominadas haces?</h1>
+      <div class="medidor">
+        <output id="numero" for="dominadas">2</output>
+        <input id="dominadas" type="range" min="0" max="20" value="2" aria-label="Dominadas seguidas que haces">
+      </div>
+      <p class="respuesta" id="respuesta" aria-live="polite">Empiezas con la <b>dominada negativa</b>: 3 a 6 repeticiones por serie. Subes con un salto y bajas lento.</p>
+      <a class="descarga" href="https://github.com/JansenDev/barra-libre-web/releases/latest/download/BarraLibre.apk">Descargar para Android</a>
+      <p class="version" id="version">Gratis. Para Android 8 o posterior.</p>
+    </div>
+    <svg class="figura" id="colgado" role="img" aria-label="Figura haciendo una dominada negativa"></svg>
+  </div>
+</header>
+
+<main>
+<section class="intro"><div class="ancho dos">
+  <h2>Hoy ya sabes qué toca</h2>
+  <div>
+    <p>Respondes tu nivel, tu meta y el equipo que tienes. La app arma la sesión de hoy con series, repeticiones y descansos.</p>
+    <p>Cuando cumples el máximo con buena técnica dos sesiones seguidas, desbloqueas el siguiente ejercicio. Si se te atasca, baja la exigencia.</p>
+  </div>
+</div></section>
+
+<section class="taller" id="ejercicios"><div class="ancho">
+  <h2>Mira cómo se hace y qué trabaja</h2>
+  <div class="mesa">
+    <div class="lista" id="lista" role="group" aria-label="Elige un ejercicio"></div>
+    <figure>
+      <svg class="figura" id="ejemplo" role="img" aria-label=""></svg>
+      <figcaption><b id="nombre"></b><span id="musculos"></span></figcaption>
+    </figure>
+  </div>
+  <p class="nota"><i class="rojo"></i> músculo principal <i class="claro"></i> músculo que ayuda. Cada ejercicio de la app trae sus claves de técnica y, si usa barra, el agarre explicado.</p>
+</div></section>
+
+<section id="semana"><div class="ancho dos telefono">
+  <img src="hoy.jpg" width="495" height="1100" loading="lazy" alt="Pantalla Hoy de Barra Libre con la sesión de 30 minutos y sus ejercicios">
+  <div>
+    <h2>Una semana que no se pisa</h2>
+    <p class="guia">Elige tus días y la app reparte el trabajo para que lo de hoy no te canse lo de mañana.</p>
+    <table>
+      <caption>Ejemplo de lunes a viernes</caption>
+      <tbody>
+        <tr><th scope="row">Lunes</th><td>Empuje: pecho, hombros y tríceps</td></tr>
+        <tr><th scope="row">Martes</th><td>Tirón: espalda y bíceps</td></tr>
+        <tr><th scope="row">Miércoles</th><td>Piernas y glúteos</td></tr>
+        <tr><th scope="row">Jueves</th><td>Tren superior</td></tr>
+        <tr><th scope="row">Viernes</th><td>Tren inferior</td></tr>
+      </tbody>
+    </table>
+    <p class="guia">También puedes armar tus rutinas con 224 ejercicios, crear los tuyos y ponerlos en el día que quieras.</p>
+  </div>
+</div></section>
+
+<section class="caucho"><div class="ancho">
+  <h2>Para cada manera de entrenar</h2>
+  <dl>
+    <div><dt>Tabata a tu medida</dt><dd>Rondas, descansos y ejercicios con su propio tiempo. Sigue sonando con la pantalla apagada.</dd></div>
+    <div><dt>Tus sonidos</dt><dd>Usa un trozo de cualquier audio o video como aviso.</dd></div>
+    <div><dt>Con música</dt><dd>Pone tu álbum de Spotify al empezar y le baja el volumen antes de que acabe el tiempo.</dd></div>
+    <div><dt>Con lo que tengas</dt><dd>Barra, paralelas, anillas, soga, mancuernas, gimnasio o nada.</dd></div>
+    <div><dt>Habilidades</dt><dd>Front lever, planche, bandera y más, con las repeticiones que te faltan para intentarlas.</dd></div>
+    <div><dt>Sin saber nada</dt><dd>Un botón explica qué es una serie, un descanso o un agarre supino.</dd></div>
+  </dl>
+</div></section>
+
+<section><div class="ancho dos">
+  <h2>Lo que conviene saber</h2>
+  <ul>
+    <li><b>No usa internet ni pide cuenta.</b> Tu historial se queda en el teléfono, con copia automática en la carpeta que elijas.</li>
+    <li>Las repeticiones y los kilos siguen criterios generales. No los revisó un entrenador ni sustituyen a uno.</li>
+    <li>Si algo te duele o tienes una lesión, consulta antes a un profesional.</li>
+  </ul>
+</div></section>
+
+<section class="instalar" id="instalar"><div class="ancho dos">
+  <div>
+    <h2>Instálala en un minuto</h2>
+    <p class="guia">No está en Google Play, así que tu teléfono pedirá confirmar la instalación.</p>
+    <a class="descarga" href="https://github.com/JansenDev/barra-libre-web/releases/latest/download/BarraLibre.apk">Descargar para Android</a>
+  </div>
+  <ol>
+    <li><b>Abre el archivo descargado</b> y permite instalar apps desde tu navegador.</li>
+    <li><b>Responde tu nivel y tus números.</b> Si no sabes cuántas haces, puedes probarlo ahí mismo.</li>
+    <li><b>Toca «Empezar».</b> La app te guía serie por serie.</li>
+  </ol>
+</div></section>
+</main>
+
+<footer><div class="ancho">
+  <span>Barra Libre, de JansenDev</span>
+  <a href="https://github.com/JansenDev/barra-libre-web/releases">Todas las versiones</a>
+  <a href="https://jansendev.github.io/apps/">Más programas</a>
+</div></footer>
+<script src="movimientos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
